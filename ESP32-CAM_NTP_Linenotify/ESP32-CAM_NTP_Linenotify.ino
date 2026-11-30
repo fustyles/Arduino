@@ -316,7 +316,7 @@ String sendCapturedImage2LineNotify() {
     uint8_t *fbBuf = _jpg_buf;
     size_t fbLen = _jpg_buf_len;
     for (size_t n=0;n<fbLen;n=n+1024) {
-      if (n+1024<fbLen) {
+      if (n+1024<=fbLen) {
         client_tcp.write(fbBuf, 1024);
         fbBuf += 1024;
       }
