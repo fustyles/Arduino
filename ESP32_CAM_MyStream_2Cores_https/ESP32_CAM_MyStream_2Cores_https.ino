@@ -466,7 +466,7 @@ void handleStream(HTTPRequest * req, HTTPResponse * res) {
     uint8_t *fbBuf = fb->buf;
     size_t fbLen = fb->len;
     for (size_t n=0;n<fbLen;n=n+1024) {
-      if (n+1024<fbLen) {
+      if (n+1024<=fbLen) {
         res->write(fbBuf, 1024);
         fbBuf += 1024;
       }
@@ -513,7 +513,7 @@ void handleGetstill(HTTPRequest * req, HTTPResponse * res) {
     uint8_t *fbBuf = fb->buf;
     size_t fbLen = fb->len;
     for (size_t n=0;n<fbLen;n=n+1024) {
-      if (n+1024<fbLen) {
+      if (n+1024<=fbLen) {
         res->write(fbBuf, 1024);
         fbBuf += 1024;
       }
