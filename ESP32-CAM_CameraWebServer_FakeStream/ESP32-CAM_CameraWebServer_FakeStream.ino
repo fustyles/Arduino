@@ -1077,7 +1077,7 @@ void getStill() {
   uint8_t *fbBuf = fb->buf;
   size_t fbLen = fb->len;
   for (size_t n=0;n<fbLen;n=n+1024) {
-    if (n+1024<fbLen) {
+    if (n+1024<=fbLen) {
       client.write(fbBuf, 1024);
       fbBuf += 1024;
     }
